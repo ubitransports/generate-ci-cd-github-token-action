@@ -31,6 +31,7 @@ runs:
     - name: Setup GH Cli
       shell: bash
       run: |
+        sudo sed -i 's|http://archive.ubuntu.com/ubuntu|http://fr.archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list
         sudo apt update && sudo apt install gh
         gh auth setup-git
         gh api octocat
